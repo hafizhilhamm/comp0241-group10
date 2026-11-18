@@ -1,4 +1,4 @@
-# # Ignore everything in labs/ except Lab2
-# *
-# !.gitignore
-# !Lab2.ipynb
+# Ignore everything in labs/ except Lab2
+*
+!.gitignore
+!Lab2.ipynb
