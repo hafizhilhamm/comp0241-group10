@@ -1,5 +1,5 @@
 .ipynb_checkpoints/
 # # Ignore everything in labs/ except Lab2
 *
-!.gitignore
-!Lab2.ipynb
+# !.gitignore
+# !Lab2.ipynb
