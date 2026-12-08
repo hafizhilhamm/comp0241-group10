@@ -5,8 +5,8 @@ def dynamicProgram(unaryCosts, pairwiseCosts):
 
     # count number of positions (i.e. pixels in the scanline), and nodes at each
     # position (i.e. the number of distinct possible disparities at each position)
-    nNodesPerPosition = len(unaryCosts)
-    nPosition = len(unaryCosts[0])
+    nNodesPerPosition = len(unaryCosts) #-> row, disparity
+    nPosition = len(unaryCosts[0])  #-> col, pixel
 
     # define minimum cost matrix - each element will eventually contain
     # the minimum cost to reach this node from the left hand side.
@@ -21,29 +21,30 @@ def dynamicProgram(unaryCosts, pairwiseCosts):
     # FORWARD PASS
 
     # TODO:  fill in first column of minimum cost matrix
-
+    # cari minumum cost buat every pixel possible, for i in row, for j in col
+    minimumCost[:,0] = unaryCosts[:,0]
     # Now run through each position (column)
-    for cPosition in range(1,nPosition):
+    for cPosition in range(1,nPosition): #cPos is pixel, col
         # run through each node (element of column)
-        for cNode in range(nNodesPerPosition):
+        for cNode in range(nNodesPerPosition): #cnode is disparity, row
             # now we find the costs of all paths from the previous column to this node
             possPathCosts = np.zeros([nNodesPerPosition,1])
             for cPrevNode in range(nNodesPerPosition):
                 # TODO  - fill in elements of possPathCosts
-                possPathCosts[cPrevNode,0] = 0 
+                possPathCosts[cPrevNode,0] = minimumCost[cPrevNode,cPosition-1] + pairwiseCosts[cPrevNode,cNode]
 
             # TODO - find the minimum of the possible paths 
-            minCost = 0 
-            ind = 0 
+            minCost = np.min(possPathCosts)
+            ind = np.argmin(possPathCosts)
             
             # Assertion to check that there is only one minimum cost.
             # assert(len(np.where(possPathCosts == minCost)[0]) == 1)
 
             # TODO - store the minimum cost in the minimumCost matrix
-            # minimumCost[, ] = 
+            minimumCost[cNode,cPosition ] = minCost + unaryCosts[cNode,cPosition]
             
             # TODO - store the parent index in the parents matrix
-            # parents[, ] = 
+            parents[cNode, cPosition ] = ind 
 
     #BACKWARD PASS
 
@@ -52,22 +53,18 @@ def dynamicProgram(unaryCosts, pairwiseCosts):
     
     #TODO  - find the index of the overall minimum cost from the last column and put this
     #into the last entry of best path
-    minCost = 0 
-    minInd = 0 
+    minCost = np.min(minimumCost[:,-1])
+    minInd = np.argmin(minimumCost[:,-1])
     bestPath[-1] = minInd
 
     # TODO - find the parent of the node you just found
-    bestParent = 0 
+    bestParent = int(parents[minInd,-1])
 
     # run backwards through the cost matrix tracing the best patch
     for cPosition in range(nPosition-2,-1,-1):
         # TODO - work through matrix backwards, updating bestPath by tracing parents
-        # bestPath = 
-        # bestParent =
-        pass 
-
-    # TODO: REMOVE THIS WHEN YOU ARE DONE
-    bestPath = np.floor(np.random.random(nPosition)*nNodesPerPosition)
+        bestPath[cPosition] = bestParent
+        bestParent = int(parents[bestParent,cPosition])
     return bestPath
 
 
