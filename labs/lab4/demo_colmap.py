@@ -86,6 +86,11 @@ def run():
     sift_extraction_options.max_image_size = 640
     sift_extraction_options.max_num_features = 1000  # Increased to detect more features
 
+    # Task 3: our own datasets (option 3) are 1440 x 960, so use larger settings
+    if data_url is None:
+        sift_extraction_options.max_image_size = 1600
+        sift_extraction_options.max_num_features = 4000
+
     sift_extraction_options.normalization = pycolmap.Normalization.L1_ROOT
 
     pycolmap.extract_features(database_path, image_path, sift_options=sift_extraction_options)
