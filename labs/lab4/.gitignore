@@ -1,0 +1,13 @@
+# Files COLMAP creates when demo_colmap.py runs
+example/**/database.db
+example/**/sfm/
+example/**/INFO.log*
+
+# Downloaded datasets for options 1 and 2 (not to be submitted)
+example/data.zip
+example/fountain/
+example/Fountain/
+example/south-building/
+
+.DS_Store
+__pycache__/
